@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Kiss Day ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:red;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* Background I LOVE YOU */
+.bg-text{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-2;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+align-items:center;
+opacity:0.07;
+font-size:30px;
+font-weight:bold;
+}
+
+/* Rain */
+.rain{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:-1;
+overflow:hidden;
+}
+
+.drop{
+position:absolute;
+top:-50px;
+animation:fall linear infinite;
+white-space:nowrap;
+}
+
+@keyframes fall{
+0%{transform:translateY(0);}
+100%{transform:translateY(110vh);}
+}
+
+/* Loading */
+#loading{
+position:fixed;
+width:100%;
+height:100%;
+background:red;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.spinner{
+font-size:70px;
+animation:spin 2s linear infinite;
+margin-top:20px;
+}
+
+@keyframes spin{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+/* Main */
+#main{
+display:none;
+padding:20px;
+}
+
+.couple{
+font-size:120px;
+animation:kissMove 1s infinite alternate;
+}
+
+@keyframes kissMove{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+.kiss-emoji{
+font-size:80px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.kiss-emoji:hover{
+transform:scale(1.2);
+}
+
+/* Shake */
+@keyframes shake{
+0%{transform:translate(0,0);}
+25%{transform:translate(-6px,6px);}
+50%{transform:translate(6px,-6px);}
+75%{transform:translate(-6px,-6px);}
+100%{transform:translate(0,0);}
+}
+
+.shake{
+animation:shake 0.6s ease-in-out 3;
+}
+
+/* Fire Heart */
+.fire-heart{
+position:fixed;
+font-size:40px;
+animation:explode 1.5s forwards;
+pointer-events:none;
+}
+
+@keyframes explode{
+0%{transform:scale(0);}
+50%{transform:scale(2);}
+100%{transform:scale(0);opacity:0;}
+}
+
+.hidden{
+display:none;
+}
+
+.big-message{
+margin-top:25px;
+font-size:24px;
+padding:25px;
+background:rgba(255,255,255,0.2);
+border-radius:20px;
+max-width:800px;
+margin-left:auto;
+margin-right:auto;
+line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-text">
+I LOVE YOU I LOVE YOU I LOVE YOU I LOVE YOU I LOVE YOU I LOVE YOU I LOVE YOU
+</div>
+
+<div class="rain" id="rain"></div>
+
+<!-- Loading Screen -->
+<div id="loading">
+<h1>PIDDII JI KISSII TRANSFER KR RHE H... W8 KARIYEE 😘</h1>
+<div class="spinner">💋</div>
+</div>
+
+<!-- Main Content -->
+<div id="main">
+
+<h1>HAPPY KISS DAY ❤️</h1>
+
+<div class="couple">👨‍❤️‍💋‍👩</div>
+
+<h2>Couples Are Kissing 💋</h2>
+
+<br>
+
+<div class="kiss-emoji" onclick="countKiss()">💋</div>
+
+<h3>Kiss 10 Times To Open Secret Message 🔐</h3>
+
+<p id="counter">Kiss Count: 0</p>
+
+<div id="secret" class="hidden big-message">
+
+💖💖 HAPPY KISS DAY 💖💖 <br><br>
+
+My Dearest Maaalkinnn Jii 😘❤️<br><br>
+
+On this beautiful and romantic Kiss Day,  
+I want you to know that every single kiss from PIDDII JI  
+comes straight from the deepest part of my heart. 💋❤️<br><br>
+
+A kiss is not just a touch of lips…  
+It is a promise, a feeling, and a spark of love  
+that connects two souls forever. ✨💞<br><br>
+
+Every time I kiss you,  
+I feel like the luckiest person in this world.  
+Your smile, your eyes, your love —  
+everything about you makes my heart beat faster. 🥰❤️<br><br>
+
+You are not just my girlfriend,  
+you are my happiness, my peace, my comfort,  
+and the most precious blessing in my life. 🌹💖<br><br>
+
+Today and forever,  
+I promise to shower you with endless kisses,  
+in good days and bad days,  
+in laughter and in silence,  
+in every moment of our journey together. 💋💋💋<br><br>
+
+No matter what happens,  
+my love for you will only grow stronger each day.  
+You are mine, and I am yours — always and forever. ❤️🔐<br><br>
+
+Happy Kiss Day once again,  
+my beautiful Maaalkinnn Jii 💞<br><br>
+
+Forever yours,<br>
+PIDDII JI 💋❤️
+
+</div>
+
+</div>
+
+<script>
+
+/* Loading */
+setTimeout(()=>{
+document.getElementById("loading").style.display="none";
+document.getElementById("main").style.display="block";
+document.body.style.overflow="auto";
+},4000);
+
+/* Kiss Counter */
+let kissCount=0;
+function countKiss(){
+kissCount++;
+document.getElementById("counter").innerText="Kiss Count: "+kissCount;
+
+if(kissCount>=10){
+document.getElementById("secret").classList.remove("hidden");
+
+/* Shake */
+document.body.classList.add("shake");
+setTimeout(()=>document.body.classList.remove("shake"),1500);
+
+/* Fire Hearts */
+for(let i=0;i<25;i++){
+let heart=document.createElement("div");
+heart.classList.add("fire-heart");
+heart.innerText="❤️‍🔥";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top=Math.random()*100+"vh";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),1500);
+}
+}
+}
+
+/* Rain */
+function createRain(){
+const rain=document.getElementById("rain");
+const symbols=["💋","I LOVE YOU"];
+for(let i=0;i<50;i++){
+let drop=document.createElement("div");
+drop.classList.add("drop");
+drop.innerText=symbols[Math.floor(Math.random()*symbols.length)];
+drop.style.left=Math.random()*100+"vw";
+drop.style.animationDuration=(3+Math.random()*5)+"s";
+drop.style.fontSize=(18+Math.random()*25)+"px";
+rain.appendChild(drop);
+}
+}
+createRain();
+
+</script>
+
+</body>
+</html>
